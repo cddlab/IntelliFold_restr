@@ -13,7 +13,7 @@ authors = [{ name = "IntelliGen-AI", email = "contact@intfold.com" }]
 keywords = ["protein structure", "alphafold3", "intellifold", "jax", "inference"]
 dependencies = [
     "jaxopt>=0.8.5",
-    "rgi-toolkit @ git+https://github.com/cddlab/rgi_toolkit.git",
+    "rgi-toolkit @ git+https://github.com/cddlab/rgi_toolkit.git@v1.0.0",
     "numpy",
     "zstandard",
     "ml_dtypes",
