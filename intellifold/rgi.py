@@ -41,7 +41,10 @@ def _ccd_ligand_mol(ccd_cif):
 
 def build_restraints(fold_input, example):
     """Build fresh restraint state from this structure and this seed's features."""
-    if fold_input.restraints_config is None:
+    if fold_input.restraints_config is None and not any(
+        isinstance(chain, folding_input.Ligand) and chain.conformer_restraints
+        for chain in fold_input.chains
+    ):
         return None
     chain_id_to_asym = {chain.id: i + 1 for i, chain in enumerate(fold_input.chains)}
     conformer_by_asym = {

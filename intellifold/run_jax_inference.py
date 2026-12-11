@@ -679,7 +679,11 @@ def predict_structure(
     inference_start_time = time.time()
     rng_key = jax.random.PRNGKey(seed)
     restraints = None
-    if fold_input.restraints_config is not None:
+    # A ligand opt-in alone applies the default conformer restraints.
+    if fold_input.restraints_config is not None or any(
+        isinstance(chain, folding_input.Ligand) and chain.conformer_restraints
+        for chain in fold_input.chains
+    ):
       from intellifold.rgi import build_restraints
 
       restraints = build_restraints(fold_input, example)
